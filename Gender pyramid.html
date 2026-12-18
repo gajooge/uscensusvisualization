@@ -4,64 +4,37 @@
     <meta http-equiv="content-type" content="text/html; charset=UTF-8">
     <title>Pyramid Chart gender</title>
     <link rel="stylesheet" href="pyramid/pyramid.css">
-    <script src="http://d3js.org/d3.v3.min.js"></script>
-	<script src="http://d3js.org/queue.v1.min.js"></script>
-	<script src="pyramid/pyramid.js"></script>
+    <script src="https://d3js.org/d3.v3.min.js"></script>
+    <script src="https://d3js.org/queue.v1.min.js"></script>
+    <script src="pyramid/pyramid.js"></script>
   </head>
   <body>
     <h1>Female and male population by state, 2013</h1>
-    <p id="vis-summary">A back-to-back bar chart: for each state, the female population is drawn to the left (pink,
+    <p id="vis-summary" class="hint">A back-to-back bar chart: for each state, the female population is drawn to the left (pink,
       labelled "Female") and the male population to the right (blue, labelled "Male").
+      Hover over a state to see its numbers.
       The same numbers are in <a href="data/raw_genderbystate2013.csv">the data file (CSV)</a>.</p>
     <div id="vis"></div>
-	 <script>
-     // this function is called after the HTML document is fully loaded
+    <script>
+      // call this function after the file is loaded -- error is null if no error
+      var dataLoaded = function (error, rows) {
+        if (error) {
+          d3.select("#vis").text("Could not load the data.");
+          return;
+        }
+        var allData = rows.map(function (d) {
+          return {
+            sharedLabel: d.Location,
+            barData1: +d.Female,
+            barData2: +d.Male
+          };
+        });
+        build(allData);
+      };
 
-
-            // variables keeping global knowledge of the data
-            var allData = [];
-			
-            // call this function after both files are loaded -- error should be "null" if no error
-            var dataLoaded = function (error, _allData) {
-
-                if (!error) {
-
-                    _allData.forEach(function (d) {
-					 
-                                allData.push ({
-                                    sharedLabel: d.Location ,
-                                    barData1: d.Female ,
-									barData2: d.Male
-                                });
-     
-                          })
-						  
-						  debugger;
-					     build(allData);
-                }
-            }
-
-            var startHere = function(){
-			
-			
-			    // Load data asynchronously
-		        queue()
-                  .defer(d3.csv, "data/raw_genderbystate2013.csv")
-				  .await(dataLoaded);
-				  
-
-                //TODO: load data here and call "dataLoaded" afterwards
-                // Hint: http://giscollective.org/d3-queue-js/
-				dataLoaded(allData);
-				//initVis();
-
-
-            }
-
-            startHere();
-			
-			
+      queue()
+        .defer(d3.csv, "data/raw_genderbystate2013.csv")
+        .await(dataLoaded);
     </script>
   </body>
 </html>
-
