@@ -21,15 +21,17 @@
     rect:hover {
         fill-opacity: 1;
     }
+    .source { color: #555; font-size: 13px; }
   </style>
 </head>
 <body>
-  <h1>Venture Capital total spend 2012</h1>
+  <h1>Venture capital invested by state, 2012 (millions of US dollars)</h1>
 
   <p id="map-summary">A map of the United States: each state is shaded by its total venture capital spend in 2012; darker states spent more.
     The same numbers are in <a href="data/vcspend.csv">the data file (CSV)</a>.</p>
 
   <div id="map"></div>
+  <p class="source">Values are millions of US dollars of venture capital invested in companies in each state in 2012; the states add up to $26.9 billion. The project did not record where the figures came from.</p>
 
   <script type="text/javascript">
 
@@ -37,6 +39,7 @@
     .geofile('countries/USA.json')
     .projection(d3.geo.albersUsa)
     .column('2012')
+    .format(d3.format(',.0f'))
     .unitId('fips')
     .scale(1000)
     .legend(true);
