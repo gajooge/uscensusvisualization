@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Census Visualization</title>
+<style>
+  body { font-family: Georgia, "Times New Roman", serif; max-width: 44rem; margin: 3rem auto; padding: 0 1.25rem; color: #222; line-height: 1.5; }
+  h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+  .lede { color: #555; margin-top: 0; }
+  ul { list-style: none; padding: 0; }
+  li { border-top: 1px solid #ddd; padding: 1rem 0; }
+  li a { font-size: 1.2rem; font-weight: bold; color: #1a4f8b; }
+  li p { margin: 0.25rem 0 0; }
+  .year { color: #777; font-size: 0.9rem; }
+  footer { border-top: 1px solid #ddd; padding-top: 1rem; color: #777; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<h1>US Census Visualization</h1>
+<p class="lede">A CS171 course project from April 2015 that charts US population and venture capital figures by state
+with D3. Pick a chart below.</p>
+
+<ul>
+  <li>
+    <a href="Gender%20pyramid.html">Gender pyramid</a>
+    <p>Female and male population in each state, side by side as a pyramid chart.</p>
+    <p class="year">Data: 2013</p>
+  </li>
+  <li>
+    <a href="Treemap_racebystate.html">Population by race treemap</a>
+    <p>Population by race in each state, as a treemap you can zoom into one state.</p>
+    <p class="year">Data: 2013</p>
+  </li>
+  <li>
+    <a href="White%20population%20density.html">White population share map</a>
+    <p>The share of each state's population that is white, shaded on a US map.</p>
+    <p class="year">Data: 2013</p>
+  </li>
+  <li>
+    <a href="Venture%20capital%20spend.html">Venture capital spend map</a>
+    <p>Venture capital spend in each state, shaded on a US map.</p>
+    <p class="year">Data: 2012</p>
+  </li>
+</ul>
+
+<footer>
+  <p>Serve this folder over plain HTTP (for example <code>python3 -m http.server 8000</code>); the charts do not load
+  from <code>file://</code>. The proposal and process book are in the repository as PDFs.</p>
+</footer>
+</body>
+</html>

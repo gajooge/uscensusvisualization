@@ -33,6 +33,7 @@ of each chart are in `pics/`.
 ## Repository structure
 
 ```
+index.html             Landing page that links the four charts
 *.html                 The four chart pages (open from the repository root)
 pyramid/               Pyramid chart script and styles
 treemap/               Treemap script and styles
@@ -53,7 +54,7 @@ from its root or from any folder above it, for example:
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000/` and pick a page. Use `http://`, not `https://`: the D3, jQuery and TopoJSON scripts
+Then open `http://localhost:8000/`: the landing page, `index.html`, describes each chart and links to it. Use `http://`, not `https://`: the D3, jQuery and TopoJSON scripts
 are loaded over plain HTTP, which a browser blocks on an HTTPS page.
 
 ## Tests and deployment
