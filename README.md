@@ -27,7 +27,7 @@ of each chart are in `pics/`.
 
 - Plain HTML and JavaScript; no build step and no package manager.
 - [D3](https://d3js.org) loaded from d3js.org: version 3 for the pyramid and the maps, version 2 for the treemap.
-- `queue.js` (pyramid), jQuery 1.7.1 (treemap) and TopoJSON (maps), all loaded from their CDNs.
+- `queue.js` (pyramid), jQuery 1.7.1 (treemap) and TopoJSON (maps), all loaded over HTTPS from their CDNs.
 - The d3-geomap library, copied into `d3-geomap/` (scripts, styles and world TopoJSON files), for the two maps.
 
 ## Repository structure
@@ -53,8 +53,8 @@ start at `/` (`/data/...`, `/d3-geomap/...`). Serve the repository root over HTT
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000/` and pick a page. Use `http://`, not `https://`: the D3, jQuery and TopoJSON scripts
-are loaded over plain HTTP, which a browser blocks on an HTTPS page.
+Then open `http://localhost:8000/` and pick a page. The D3, jQuery and TopoJSON scripts load over HTTPS, so the pages
+also work on an HTTPS host such as GitHub Pages.
 
 ## Tests and deployment
 
