@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="utf-8">
+<title>White population density 2013</title>
 <script src="http://d3js.org/d3.v3.min.js"></script>
 <script src="http://d3js.org/topojson.v1.min.js"></script>
 <link href="d3-geomap/css/d3.geomap.css" rel="stylesheet">
@@ -24,6 +26,9 @@
 <body>
   <h1>White population density 2013</h1>
 
+  <p id="map-summary">A map of the United States: each state is shaded by the share of its population that is White in 2013; darker states have a larger share.
+    The same numbers are in <a href="data/race2013.csv">the data file (CSV)</a>.</p>
+
   <div id="map"></div>
 
   <script type="text/javascript">
@@ -40,6 +45,10 @@ d3.csv('data/race2013.csv', function(error, data) {
     d3.select('#map')
         .datum(data)
         .call(map.draw, map);
+    d3.select('#map svg')
+        .attr('role', 'img')
+        .attr('aria-label', 'White population density 2013')
+        .attr('aria-describedby', 'map-summary');
 });
 
   </script>

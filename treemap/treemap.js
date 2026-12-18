@@ -29,6 +29,9 @@ var treemap = d3.layout.treemap()
  
 	/* create svg */
 var svg = d3.select("#chart").append("svg")
+	.attr("role", "img")
+	.attr("aria-label", "Population by race and state, 2013")
+	.attr("aria-describedby", "chart-summary")
 	.attr("width", width + margin.left + margin.right)
 	.attr("height", height + margin.bottom + margin.top)
 	.style("margin-left", -margin.left + "px")
