@@ -86,8 +86,6 @@ reserved by its authors. The copy of d3-geomap in `d3-geomap/` belongs to its ow
 
 What Moraph Factory's agents are working on in this repository, refreshed automatically (2026-12-18). Each issue holds the detail.
 
-**In progress**
-
-- [Enforce HTTPS on the GitHub Pages site and check all four charts render there](https://github.com/gajooge/uscensusvisualization/issues/25) (in progress)
+Nothing is in progress right now.
 
 <!-- /factory:current-work -->
