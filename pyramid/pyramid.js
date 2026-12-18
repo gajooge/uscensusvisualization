@@ -8,26 +8,30 @@ function build(allData) {
 
 
 /* edit these settings freely */  
-var w = 700,
-    h = 500,
+var rowHeight = 14,
+    w = 700,
     topMargin = 15,
-    labelSpace = 40,
+    h = topMargin + data.length * rowHeight,
+    labelSpace = 60,
     innerMargin = w/2+labelSpace,
     outerMargin = 15,
     gap = 2,		
-    dataRange = d3.max(data.map(function(d) { return Math.max(d.barData1, d.barData2) }));
+    dataRange = d3.max(data.map(function(d) { return Math.max(d.barData1, d.barData2) })),
     leftLabel = "Female",
     rightLabel = "Male";
 
 /* edit with care */
 var chartWidth = w - innerMargin - outerMargin,
-    barWidth = h / data.length,
+    barWidth = rowHeight,
     yScale = d3.scale.linear().domain([0, data.length]).range([0, h-topMargin]),
     total = d3.scale.linear().domain([0, dataRange]).range([0, chartWidth - labelSpace]),
     commas = d3.format(",.0f");
 
 /* main panel */
 var vis = d3.select("#vis").append("svg")
+    .attr("role", "img")
+    .attr("aria-label", "Female and male population by state, 2013")
+    .attr("aria-describedby", "vis-summary")
     .attr("width", w)
     .attr("height", h);
 
@@ -97,22 +101,14 @@ bar.append("text")
 bar.append("text")
     .attr("class", "shared")
     .attr("x", w/2)
-	.attr("y", -h/100)
+	.attr("y", 0)
 	.style("fill", "#004669")
 	.style("text-anchor", "middle")
 	.attr("font-family", "sans-serif")
-	.attr("font-size", "5px")
+	.attr("font-size", "11px")
     .attr("dy", "1em")
     .attr("text-anchor", "middle")
     .text(function(d) { return d.sharedLabel; });
-
-d3.select("#generate").on("click", function() {
-  for (var i=0; i<data.length; i++) {
-    data[i].barData1 = Math.random() * dataRange;
-    data[i].barData2 = Math.random() * dataRange;
-  }
-  refresh(data);
-});
 
 refresh(data);
 
@@ -121,19 +117,19 @@ function refresh(data) {
       .data(data);
   bars.selectAll("rect.malebar")
     .transition()
-      .attr("width", function(d) { return total(d.barData1); });
+      .attr("width", function(d) { return total(d.barData2); });
   bars.selectAll("rect.femalebar")
     .transition()
-      .attr("x", function(d) { return innerMargin - total(d.barData2) - 2 * labelSpace; }) 
-      .attr("width", function(d) { return total(d.barData2); });
+      .attr("x", function(d) { return innerMargin - total(d.barData1) - 2 * labelSpace; })
+      .attr("width", function(d) { return total(d.barData1); });
 
   bars.selectAll("text.malebar")
-      .text(function(d) { return commas(d.barData1); })
-    .transition()
-      .attr("x", function(d) { return innerMargin + total(d.barData1); });
-  bars.selectAll("text.femalebar")
       .text(function(d) { return commas(d.barData2); })
     .transition()
-      .attr("x", function(d) { return innerMargin - total(d.barData2) - 2 * labelSpace; });
+      .attr("x", function(d) { return innerMargin + total(d.barData2); });
+  bars.selectAll("text.femalebar")
+      .text(function(d) { return commas(d.barData1); })
+    .transition()
+      .attr("x", function(d) { return innerMargin - total(d.barData1) - 2 * labelSpace; });
 }
 }

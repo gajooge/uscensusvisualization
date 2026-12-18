@@ -3,6 +3,8 @@
 CS171 US Census Visualization: a course project from April 2015 that charts US population and venture capital data
 by state with D3.
 
+See the charts online: <https://gajooge.github.io/uscensusvisualization/>
+
 ## Overview
 
 The project draws four interactive charts from US Census and venture capital figures. It was built by a team of two
@@ -33,6 +35,7 @@ of each chart are in `pics/`.
 ## Repository structure
 
 ```
+index.html             Landing page that links the four charts
 *.html                 The four chart pages (open from the repository root)
 pyramid/               Pyramid chart script and styles
 treemap/               Treemap script and styles
@@ -46,15 +49,15 @@ to-do.txt              Open items and ideas from the project
 
 ## Getting started
 
-The pages load their data with `d3.csv`, which browsers block for `file://` pages, and the map pages use paths that
-start at `/` (`/data/...`, `/d3-geomap/...`). Serve the repository root over HTTP, for example:
+The pages load their data with `d3.csv`, which browsers block for `file://` pages. Serve the repository over HTTP,
+from its root or from any folder above it, for example:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000/` and pick a page. Use `http://`, not `https://`: the D3, jQuery and TopoJSON scripts
-are loaded over plain HTTP, which a browser blocks on an HTTPS page.
+Then open `http://localhost:8000/`: the landing page, `index.html`, describes each chart and links to it. The D3, jQuery and TopoJSON scripts load over HTTPS, so
+the pages also work on an HTTPS host such as GitHub Pages.
 
 ## Tests and deployment
 
@@ -64,13 +67,13 @@ shows `NaN` in a label. Install it once with `npm install` and `npx playwright i
 name it: `npm run check -- "Gender pyramid.html"`. The pages load D3 and its plugins from their CDNs, so the check
 needs a network connection.
 
-There is no continuous integration and no deployment. Nothing needs configuration or secrets.
+There is no continuous integration. GitHub Pages publishes the `master` branch, from the repository root,
+at <https://gajooge.github.io/uscensusvisualization/>. Nothing needs configuration or secrets.
 
 ## Known issues
 
-From `to-do.txt` and `pics/venture capital spend--need to fix bug.PNG`: the venture capital map shows `NaN` for
-California and New York. Ideas left open include a year slider and a national trend chart for venture capital, and a
-linked view of age and gender.
+None known. Ideas left open in `to-do.txt` include a year slider and a national trend chart for venture capital, and
+a linked view of age and gender.
 
 ## Licence / ownership
 

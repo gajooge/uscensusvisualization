@@ -21,3 +21,8 @@ text.malebar, text.femalebar {
   display: block;
   fill: #000;
 }
+.hint {
+  font-family: Arial, sans-serif;
+  font-size: 10pt;
+  color: #444;
+}
