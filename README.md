@@ -46,8 +46,8 @@ to-do.txt              Open items and ideas from the project
 
 ## Getting started
 
-The pages load their data with `d3.csv`, which browsers block for `file://` pages, and the map pages use paths that
-start at `/` (`/data/...`, `/d3-geomap/...`). Serve the repository root over HTTP, for example:
+The pages load their data with `d3.csv`, which browsers block for `file://` pages. Serve the repository over HTTP,
+from its root or from any folder above it, for example:
 
 ```sh
 python3 -m http.server 8000
