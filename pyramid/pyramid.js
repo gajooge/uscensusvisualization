@@ -29,6 +29,9 @@ var chartWidth = w - innerMargin - outerMargin,
 
 /* main panel */
 var vis = d3.select("#vis").append("svg")
+    .attr("role", "img")
+    .attr("aria-label", "Female and male population by state, 2013")
+    .attr("aria-describedby", "vis-summary")
     .attr("width", w)
     .attr("height", h);
 

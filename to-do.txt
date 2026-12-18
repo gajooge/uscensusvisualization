@@ -1,4 +1,3 @@
-- Fix the venture captial CA,NY data showing NaN error
 - Create a treemap , DONE
 - Add interactive features to allow users to select
 More optional features
