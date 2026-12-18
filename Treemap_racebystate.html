@@ -2,13 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Population by race and state, 2013</title>
+<title>Population by race in each state, 2013</title>
 <link rel="stylesheet" type="text/css" href="treemap/style.css" />
 <script src="https://d3js.org/d3.v2.js"></script>
-<script src="https://code.jquery.com/jquery-1.7.1.js"></script>
 </head>
 <body>
-<h1>Population by race and state, 2013</h1>
+<h1>Population by race in each state, 2013</h1>
 <p id="chart-summary">A zoomable treemap: each state is a block sized by its population, split into blocks for each
   race. Click a state to zoom in, and the top bar to zoom out.
   The same numbers are in <a href="data/racetreemap.csv">the data file (CSV)</a>.</p>
@@ -40,7 +39,8 @@
 		return root;
 	}
 
-	$( document ).ready(function() {
+	// This script sits at the end of <body>, so #chart already exists: no ready handler needed.
+	(function() {
 		// You can comment out the whole csv section if you just have a JSON file.
     // loadJSONFile('data/portaldata.json');
 
@@ -56,21 +56,19 @@
 			var root = {};
 			
 			// Add the data to the tree
-			root.key = "Data";
+			root.key = "All states";
 			root.values = nested_data;
 		
 			// Change the key names and children values from .next and add values for a chosen column to define the size of the blocks
 			root = reSortRoot(root,"Population");
 			
 			// DEBUG
-// 			$("#rawdata").html(JSON.stringify(root));
+// 			document.getElementById("rawdata").textContent = JSON.stringify(root);
 			
 			loadData(root);
 			
 		});
-
-
-	});
+	})();
 </script>
 </body>
 </html>

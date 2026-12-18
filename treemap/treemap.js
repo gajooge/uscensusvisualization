@@ -98,7 +98,7 @@ function display(d) {
 		.datum(d.parent)
 		.on("click", transition)
 		.select("text")
-		.text(name(d));
+		.text(d.parent ? name(d) + "  (click here to zoom out)" : name(d) + "  (click a state to zoom in)");
  
 	var g1 = svg.insert("g", ".grandparent")
 		.datum(d)
@@ -219,7 +219,7 @@ function foreign(foreign){ /* added */
 }
  
 function name(d) {
-	return d.parent ? name(d.parent) + "." + d.name : d.name;
+	return d.parent ? name(d.parent) + " › " + d.name : d.name;
 }
  
 function loadJSONFile(file) {
