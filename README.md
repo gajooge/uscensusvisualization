@@ -61,7 +61,13 @@ the pages also work on an HTTPS host such as GitHub Pages.
 
 ## Tests and deployment
 
-There are no tests and no continuous integration. GitHub Pages publishes the `master` branch, from the repository root,
+`npm run check` is a smoke check (`tests/smoke.mjs`). It serves the repository root, opens each chart page in
+headless Chromium and fails when a page logs a console error, throws, fails to load a file, draws no SVG shapes or
+shows `NaN` in a label. Install it once with `npm install` and `npx playwright install chromium`. To check one page,
+name it: `npm run check -- "Gender pyramid.html"`. The pages load D3 and its plugins from their CDNs, so the check
+needs a network connection.
+
+There is no continuous integration. GitHub Pages publishes the `master` branch, from the repository root,
 at <https://gajooge.github.io/uscensusvisualization/>. Nothing needs configuration or secrets.
 
 ## Known issues
