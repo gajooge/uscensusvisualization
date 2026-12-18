@@ -1,12 +1,19 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<title>Zoomable Treemap</title>
+<title>Population by race and state, 2013</title>
 <link rel="stylesheet" type="text/css" href="treemap/style.css" />
-<script src="http://d3js.org/d3.v2.js"></script>
-<script src="http://code.jquery.com/jquery-1.7.1.js"></script>
- 
-<p id="chart">
-<p id="rawdata">
+<script src="https://d3js.org/d3.v2.js"></script>
+<script src="https://code.jquery.com/jquery-1.7.1.js"></script>
+</head>
+<body>
+<h1>Population by race and state, 2013</h1>
+<p id="chart-summary">A zoomable treemap: each state is a block sized by its population, split into blocks for each
+  race. Click a state to zoom in, and the top bar to zoom out.
+  The same numbers are in <a href="data/racetreemap.csv">the data file (CSV)</a>.</p>
+<div id="chart"></div>
+<div id="rawdata"></div>
 <p class="source" style="color:#555;font-size:13px">Population by race in each state, 2013. Source: Kaiser Family Foundation, State Health Facts, "Population Distribution by Race/Ethnicity" (kff.org).</p>
  
 <script src="treemap/treemap.js"></script>
@@ -65,3 +72,5 @@
 
 	});
 </script>
+</body>
+</html>

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<script src="http://d3js.org/d3.v3.min.js"></script>
-<script src="http://d3js.org/topojson.v1.min.js"></script>
-<link href="/d3-geomap/css/d3.geomap.css" rel="stylesheet">
-<script src="/d3-geomap/vendor/d3.geomap.dependencies.min.js"></script>
-<script src="/d3-geomap/js/d3.geomap.min.js"></script>
+<meta charset="utf-8">
+<title>Venture Capital total spend 2012</title>
+<script src="https://d3js.org/d3.v3.min.js"></script>
+<script src="https://d3js.org/topojson.v1.min.js"></script>
+<link href="d3-geomap/css/d3.geomap.css" rel="stylesheet">
+<script src="d3-geomap/vendor/d3.geomap.dependencies.min.js"></script>
+<script src="d3-geomap/js/d3.geomap.min.js"></script>
 
   <style type="text/css">
     body {
@@ -25,6 +27,9 @@
 <body>
   <h1>Venture capital invested by state, 2012 (millions of US dollars)</h1>
 
+  <p id="map-summary">A map of the United States: each state is shaded by its total venture capital spend in 2012; darker states spent more.
+    The same numbers are in <a href="data/vcspend.csv">the data file (CSV)</a>.</p>
+
   <div id="map"></div>
   <p class="source">Values are millions of US dollars of venture capital invested in companies in each state in 2012; the states add up to $26.9 billion. The project did not record where the figures came from.</p>
 
@@ -39,10 +44,14 @@
     .scale(1000)
     .legend(true);
 
-d3.csv('/data/vcspend.csv', function(error, data) {
+d3.csv('data/vcspend.csv', function(error, data) {
     d3.select('#map')
         .datum(data)
         .call(map.draw, map);
+    d3.select('#map svg')
+        .attr('role', 'img')
+        .attr('aria-label', 'Venture Capital total spend 2012')
+        .attr('aria-describedby', 'map-summary');
 });
 
   </script>
