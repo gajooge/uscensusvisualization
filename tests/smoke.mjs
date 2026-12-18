@@ -2,6 +2,8 @@
 // Chromium and fail on a console error, a page error or an empty chart.
 // Usage: npm run check            (all pages)
 //        npm run check -- <page>  (one page, e.g. "Gender pyramid.html")
+//        SMOKE_BASE=https://gajooge.github.io/uscensusvisualization/ npm run check
+//                                 (the published site instead of a local server)
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -31,8 +33,9 @@ const server = createServer(async (req, res) => {
     res.end('not found');
   }
 });
-await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
-const base = `http://127.0.0.1:${server.address().port}/`;
+const remote = process.env.SMOKE_BASE;
+if (!remote) await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+const base = remote ? remote.replace(/\/?$/, '/') : `http://127.0.0.1:${server.address().port}/`;
 
 const pages = process.argv.slice(2).length ? process.argv.slice(2) : PAGES;
 const browser = await chromium.launch();
@@ -63,6 +66,6 @@ for (const name of pages) {
   }
 }
 await browser.close();
-server.close();
+if (!remote) server.close();
 console.log(`\n${pages.length - failed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
