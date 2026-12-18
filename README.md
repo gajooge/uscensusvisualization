@@ -3,6 +3,8 @@
 CS171 US Census Visualization: a course project from April 2015 that charts US population and venture capital data
 by state with D3.
 
+See the charts online: <https://gajooge.github.io/uscensusvisualization/>
+
 ## Overview
 
 The project draws four interactive charts from US Census and venture capital figures. It was built by a team of two
@@ -59,7 +61,8 @@ are loaded over plain HTTP, which a browser blocks on an HTTPS page.
 
 ## Tests and deployment
 
-There are no tests, no continuous integration and no deployment. Nothing needs configuration or secrets.
+There are no tests and no continuous integration. GitHub Pages publishes the `master` branch, from the repository root,
+at <https://gajooge.github.io/uscensusvisualization/>. Nothing needs configuration or secrets.
 
 ## Known issues
 
