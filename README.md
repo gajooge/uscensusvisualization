@@ -62,9 +62,8 @@ There are no tests, no continuous integration and no deployment. Nothing needs c
 
 ## Known issues
 
-From `to-do.txt` and `pics/venture capital spend--need to fix bug.PNG`: the venture capital map shows `NaN` for
-California and New York. Ideas left open include a year slider and a national trend chart for venture capital, and a
-linked view of age and gender.
+None known. Ideas left open in `to-do.txt` include a year slider and a national trend chart for venture capital, and
+a linked view of age and gender.
 
 ## Licence / ownership
 
