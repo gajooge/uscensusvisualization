@@ -19,12 +19,14 @@
     rect:hover {
         fill-opacity: 1;
     }
+    .source { color: #555; font-size: 13px; }
   </style>
 </head>
 <body>
-  <h1>White population density 2013</h1>
+  <h1>White share of each state's population, 2013</h1>
 
   <div id="map"></div>
+  <p class="source">Source: Kaiser Family Foundation, State Health Facts, "Population Distribution by Race/Ethnicity", 2013 (kff.org).</p>
 
   <script type="text/javascript">
 
@@ -32,6 +34,7 @@
     .geofile('countries/USA.json')
     .projection(d3.geo.albersUsa)
     .column('White')
+    .format(d3.format('.0%'))
     .unitId('fips')
     .scale(1000)
     .legend(true);
