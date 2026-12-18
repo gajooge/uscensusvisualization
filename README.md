@@ -88,6 +88,6 @@ What Moraph Factory's agents are working on in this repository, refreshed automa
 
 **In progress**
 
-- [Find the next work in gajooge/uscensusvisualization](https://github.com/gajooge/uscensusvisualization/issues/3) (blocked)
+- [Enforce HTTPS on the GitHub Pages site and check all four charts render there](https://github.com/gajooge/uscensusvisualization/issues/25) (in progress)
 
 <!-- /factory:current-work -->
