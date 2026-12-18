@@ -70,3 +70,15 @@ linked view of age and gender.
 
 Owned by the [gajooge](https://github.com/gajooge) account. The repository has no licence file, so all rights are
 reserved by its authors. The copy of d3-geomap in `d3-geomap/` belongs to its own authors under its own terms.
+
+<!-- factory:current-work -->
+
+## Current work
+
+What Moraph Factory's agents are working on in this repository, refreshed automatically (2026-12-18). Each issue holds the detail.
+
+**In progress**
+
+- [Find the next work in gajooge/uscensusvisualization](https://github.com/gajooge/uscensusvisualization/issues/3) (in progress)
+
+<!-- /factory:current-work -->
