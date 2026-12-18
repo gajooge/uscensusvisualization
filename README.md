@@ -56,8 +56,8 @@ from its root or from any folder above it, for example:
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000/`: the landing page, `index.html`, describes each chart and links to it. Use `http://`, not `https://`: the D3, jQuery and TopoJSON scripts
-are loaded over plain HTTP, which a browser blocks on an HTTPS page.
+Then open `http://localhost:8000/`: the landing page, `index.html`, describes each chart and links to it. The D3, jQuery and TopoJSON scripts load over HTTPS, so
+the pages also work on an HTTPS host such as GitHub Pages.
 
 ## Tests and deployment
 
