@@ -31,7 +31,7 @@ var vis = d3.select("#vis").append("svg")
     .attr("width", w)
     .attr("height", h);
 
-/* barData1 label */
+/* left label (female side, barData2) */
 vis.append("text")
   .attr("class", "label")
   .text(leftLabel)
@@ -39,7 +39,7 @@ vis.append("text")
   .attr("y", topMargin-3)
   .attr("text-anchor", "end");
 
-/* barData2 label */
+/* right label (male side, barData1) */
 vis.append("text")
   .attr("class", "label")
   .text(rightLabel)
